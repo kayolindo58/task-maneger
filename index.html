@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>documentos</title>
+    <style>
+    
+/* ===== CONFIGURAÇÕES GERAIS ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    max-width: 1400px;
+    min-height: 85vh;
+    margin: 45px auto;
+    padding: 45px 50px;
+    background: linear-gradient(145deg, #100829, #0b061b);
+    color: #f8fafc;
+    border: 1px solid #38216c;
+    border-radius: 28px;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== CABEÇALHO ===== */
+h2 {
+    font-size: 38px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+h2::first-letter {
+    color: #8b5cf6;
+}
+
+#dateOrigin {
+    display: inline-block;
+    color: #c4b5fd;
+    background: #21163e;
+    border: 1px solid #38265f;
+    border-radius: 30px;
+    padding: 12px 20px;
+    margin: 12px 0 35px;
+    font-size: 14px;
+}
+
+/* ===== ÁREA DE CADASTRO ===== */
+#grupo-task {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+input,
+select,
+button {
+    font-family: inherit;
+    font-size: 15px;
+    border-radius: 12px;
+    outline: none;
+}
+
+#DigiteTask {
+    flex: 1;
+    min-width: 0;
+    padding: 19px 22px;
+    background: #19132f;
+    border: 1px solid #35275b;
+    color: #ffffff;
+    transition: 0.25s;
+}
+
+#DigiteTask::placeholder {
+    color: #9185ae;
+}
+
+#DigiteTask:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+#dificuldade {
+    min-width: 150px;
+    padding: 15px;
+    background: #19132f;
+    border: 1px solid #35275b;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+#adicionar {
+    padding: 17px 28px;
+    background: linear-gradient(135deg, #7c3aed, #5415d4);
+    color: white;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#adicionar:hover {
+    background: linear-gradient(135deg, #9460ff, #6d28d9);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(109, 40, 217, 0.3);
+}
+
+/* ===== CONTADOR ===== */
+#totalTarefas {
+    display: inline-block;
+    padding: 15px 22px;
+    margin-bottom: 22px;
+    background: #21163e;
+    border: 1px solid #38265f;
+    border-radius: 13px;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 650;
+}
+
+#totalTarefas::first-letter {
+    color: #a78bfa;
+}
+
+/* ===== LISTA DE TAREFAS ===== */
+#tasks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#tasks li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    background: linear-gradient(100deg, #1b1531, #171129);
+    border: 1px solid #30234f;
+    border-left: 5px solid #7c3aed;
+    border-radius: 15px;
+    transition: 0.25s;
+}
+
+#tasks li:hover {
+    transform: translateY(-3px);
+    border-color: #6842ad;
+    background: #21183b;
+}
+
+#tasks li div {
+    flex: 1;
+    min-width: 0;
+}
+
+#tasks li strong {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* ===== ETIQUETAS DE DIFICULDADE ===== */
+.badge {
+    display: inline-block;
+    padding: 8px 17px;
+    margin-right: 15px;
+    margin-bottom: 8px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.facil {
+    background: #075b43;
+    color: #6ee7b7;
+}
+
+.medio {
+    background: #704b0c;
+    color: #fcd34d;
+}
+
+.dificil {
+    background: #8b1739;
+    color: #fda4af;
+}
+
+/* ===== HORÁRIO ===== */
+small {
+    display: block;
+    margin-top: 9px;
+    color: #a99bc9;
+    font-size: 13px;
+}
+
+/* ===== BOTÃO EXCLUIR ===== */
+.botao-del {
+    padding: 11px 17px;
+    background: #c81946;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-del:hover {
+    background: #ed2858;
+    transform: scale(1.05);
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 750px) {
+    body {
+        margin: 15px;
+        padding: 25px 18px;
+        border-radius: 18px;
+    }
+
+    h2 {
+        font-size: 29px;
+    }
+
+    #grupo-task {
+        flex-wrap: wrap;
+    }
+
+    #DigiteTask {
+        flex-basis: 100%;
+    }
+
+    #dificuldade,
+    #adicionar {
+        flex: 1;
+    }
+
+    #tasks li {
+        padding: 15px;
+    }
+
+    #tasks li strong {
+        font-size: 15px;
+    }
+
+    .badge {
+        margin-right: 5px;
+    }
+}
+
+@media (max-width: 420px) {
+    #tasks li {
+        align-items: flex-start;
+    }
+
+    .botao-del {
+        padding: 9px;
+        font-size: 12px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    
+    <h2> Bem vindo ao Task Maneger</h2>
+    <p id="dateOrigin"></p>
+
+    <div id="grupo-task">
+        <input type="text" id="DigiteTask" placeholder="Digite uma nova tarefa.. ">
+        <select id="dificuldade">
+            <option value="facil">Fácil</option>
+            <option value="medio" selected>Médio</option>
+            <option value="dificil">Difícil</option>
+        </select>
+        <button id="adicionar">Adicionar</button>
+    </div>
+
+    <p id="totalTarefas">Total: 0 tarefas</p>
+    <ul id="tasks"></ul>
+
+    <script src="index.js"></script>
+
+</body>
+</html>
